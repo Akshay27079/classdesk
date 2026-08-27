@@ -1,0 +1,24 @@
+{
+  "name": "ClassDesk",
+  "short_name": "ClassDesk",
+  "description": "Attendance, fees, marks, and staff management for coaching institutes",
+  "start_url": "/app.html",
+  "display": "standalone",
+  "background_color": "#0a0a1a",
+  "theme_color": "#f5c518",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "Logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

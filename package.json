@@ -1,0 +1,16 @@
+{
+  "name": "classdesk",
+  "version": "1.0.0",
+  "description": "White-label coaching class management for institutes",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "vitest --run",
+    "start": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "vitest": "^1.0.0",
+    "jsdom": "^24.0.0",
+    "fast-check": "^3.0.0"
+  }
+}

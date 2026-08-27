@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#04152d">
+    <title>ClassDesk — Coaching class management software</title>
+    <meta name="description" content="Sell or run ClassDesk: attendance, fees, marks, staff salary, and WhatsApp parent alerts for coaching institutes.">
+    <link rel="icon" type="image/jpeg" href="Logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #04152d;
+            --gold: #f5a623;
+            --gold-light: #ffd470;
+            --white: #f0f4ff;
+            --muted: #8baac8;
+            --card-bg: rgba(14, 40, 80, 0.6);
+            --breakpoint-mobile: 767px;
+            --breakpoint-tablet-min: 768px;
+            --breakpoint-tablet-max: 1023px;
+            --breakpoint-desktop: 1024px;
+            --min-touch-target: 44px;
+            --min-spacing: 8px;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #04152d;
+            color: var(--white);
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+        a, .hamburger, .nav-cta { -webkit-user-select: none; user-select: none; }
+        img { max-width: 100%; height: auto; }
+        @supports not (display: grid) {
+            .courses-grid, .features-grid, .footer-grid { display: flex !important; flex-wrap: wrap; }
+            .courses-grid > *, .features-grid > *, .footer-grid > * { flex: 1 1 260px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        @media (orientation: landscape) and (max-height: 500px) {
+            .mobile-menu { top: 58px; max-height: calc(100vh - 58px); overflow-y: auto; }
+        }
+        nav {
+            position: sticky; top: 0; z-index: 50;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 20px; background: rgba(4,21,45,0.92); border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .nav-title { font-weight: 800; font-size: 1.1rem; color: var(--gold); }
+        .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 14px; }
+        .nav-cta {
+            background: var(--gold); color: #04152d; padding: 10px 16px; border-radius: 8px;
+            font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;
+        }
+        .hamburger {
+            display: none; background: none; border: none; color: var(--gold);
+            font-size: 22px; min-width: 44px; min-height: 44px;
+        }
+        .mobile-menu { display: none; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: inline-flex; align-items: center; justify-content: center; }
+            .mobile-menu.open { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; background: #0a2545; }
+        }
+        #hero { padding: 64px 20px 48px; text-align: center; }
+        #hero h1 { font-size: 42px; color: var(--gold); margin-bottom: 12px; }
+        #hero p { color: var(--muted); max-width: 640px; margin: 0 auto 24px; }
+        .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        section { padding: 48px 20px; }
+        h2 { color: var(--gold); margin-bottom: 20px; text-align: center; }
+        .courses-grid {
+            display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1100px; margin: 0 auto;
+        }
+        @media (min-width: 768px) { .courses-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+        @media (min-width: 1024px) { .courses-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; } }
+        .course-card, .feature-card {
+            background: var(--card-bg); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;
+        }
+        .features-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1100px; margin: 0 auto; }
+        @media (min-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .features-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+        footer { padding: 32px 20px; border-top: 1px solid rgba(255,255,255,0.08); }
+        .footer-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1100px; margin: 0 auto; }
+        @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
+        .wa-float {
+            position: fixed; right: 16px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%;
+            background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 24px;
+        }
+        form { max-width: 480px; margin: 0 auto; display: grid; gap: 12px; }
+        input, textarea {
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
+            background: #0a2545; color: #fff; font-size: 16px;
+        }
+        button[type="submit"] {
+            background: var(--gold); color: #04152d; border: none; padding: 12px; border-radius: 8px;
+            font-weight: 700; min-height: 44px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <span class="nav-title">ClassDesk</span>
+        <div class="nav-links">
+            <a href="#courses">Plans</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+            <a class="nav-cta" href="app.html">Open app</a>
+        </div>
+        <button class="hamburger" type="button" aria-label="Menu" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+    </nav>
+    <div id="mobileMenu" class="mobile-menu">
+        <a href="#courses">Plans</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+        <a href="app.html">Open app</a>
+    </div>
+
+    <section id="hero">
+        <img src="Logo.jpg" alt="ClassDesk logo" width="88" height="88" loading="eager" decoding="async" style="width:88px;height:88px;border-radius:50%;margin-bottom:16px;">
+        <h1>ClassDesk</h1>
+        <p>Sell-ready software for coaching classes: students, teachers, attendance, marks, fees, salary slips, and WhatsApp absence alerts — white-labelled for each institute.</p>
+        <div class="hero-actions">
+            <a class="nav-cta" href="app.html">Start 14-day trial</a>
+            <a class="nav-cta" href="registration.html" style="background:transparent;color:#ffd470;border:1px solid #f5a623;">Student / teacher registration</a>
+        </div>
+    </section>
+
+    <section id="courses">
+        <h2>Commercial plans</h2>
+        <div class="courses-grid">
+            <article class="course-card">
+                <h3>Starter · ₹1,499/mo</h3>
+                <p>One institute, PWA login, local backup, attendance and fees.</p>
+            </article>
+            <article class="course-card">
+                <h3>Pro · ₹3,999/mo</h3>
+                <p>Google Sheets cloud sync, WhatsApp parent alerts, PDF reports, salary slips.</p>
+            </article>
+            <article class="course-card">
+                <h3>Campus · Custom</h3>
+                <p>Multi-branch branding, onboarding, and a dedicated Apps Script workbook per branch.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2>Product features</h2>
+        <div class="features-grid">
+            <div class="feature-card">Admin, teacher, and student roles</div>
+            <div class="feature-card">Self-registration with approval queue</div>
+            <div class="feature-card">Marks, attendance, and fee status</div>
+            <div class="feature-card">Institute name on every report</div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Talk to sales</h2>
+        <form onsubmit="event.preventDefault(); alert('Thanks. For now email hello@classdesk.app with your institute name.');">
+            <input type="text" name="institute" placeholder="Institute name" required>
+            <input type="tel" name="phone" placeholder="WhatsApp number" required>
+            <textarea name="message" rows="3" placeholder="How many students?"></textarea>
+            <button type="submit">Request a demo</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <strong>ClassDesk</strong>
+                <p>Coaching institute software. Not affiliated with any single class brand.</p>
+            </div>
+            <div>
+                <a href="app.html">Control panel</a><br>
+                <a href="registration.html">Registration</a>
+            </div>
+            <div>© 2026 ClassDesk. All rights reserved.</div>
+        </div>
+    </footer>
+    <a class="wa-float" href="https://wa.me/" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</body>
+</html>
