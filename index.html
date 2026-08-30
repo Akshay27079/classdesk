@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ClassDesk">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#04152d">
+    <meta name="msapplication-TileColor" content="#04152d">
     <title>ClassDesk — Coaching class management software</title>
     <meta name="description" content="Sell or run ClassDesk: attendance, fees, marks, staff salary, and WhatsApp parent alerts for coaching institutes.">
     <link rel="icon" type="image/jpeg" href="Logo.jpg">
@@ -26,15 +29,32 @@
             --min-spacing: 8px;
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            font-size: 100%;
+        }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: #04152d;
             color: var(--white);
             overflow-x: hidden;
             font-size: 16px;
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
         }
-        a, .hamburger, .nav-cta { -webkit-user-select: none; user-select: none; }
+        a, .hamburger, .nav-cta, .mobile-menu a, button {
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+            min-width: var(--min-touch-target);
+            min-height: var(--min-touch-target);
+        }
         img { max-width: 100%; height: auto; }
         @supports not (display: grid) {
             .courses-grid, .features-grid, .footer-grid { display: flex !important; flex-wrap: wrap; }
@@ -54,9 +74,12 @@
         nav {
             position: sticky; top: 0; z-index: 50;
             display: flex; align-items: center; justify-content: space-between;
-            padding: 12px 20px; background: rgba(4,21,45,0.92); border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 0.75rem 1rem;
+            padding-left: max(1rem, env(safe-area-inset-left));
+            padding-right: max(1rem, env(safe-area-inset-right));
+            background: rgba(4,21,45,0.92); border-bottom: 1px solid rgba(255,255,255,0.08);
         }
-        .nav-title { font-weight: 800; font-size: 1.1rem; color: var(--gold); }
+        .nav-title { font-weight: 800; font-size: clamp(1rem, 3vw, 1.25rem); color: var(--gold); }
         .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
         .nav-links a { color: var(--white); text-decoration: none; font-size: 14px; }
         .nav-cta {
@@ -73,11 +96,18 @@
             .hamburger { display: inline-flex; align-items: center; justify-content: center; }
             .mobile-menu.open { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; background: #0a2545; }
         }
-        #hero { padding: 64px 20px 48px; text-align: center; }
-        #hero h1 { font-size: 42px; color: var(--gold); margin-bottom: 12px; }
+        #hero { padding: 8% 5%; text-align: center; }
+        #hero h1 { font-size: clamp(1.75rem, 6vw, 2.625rem); color: var(--gold); margin-bottom: 12px; }
         #hero p { color: var(--muted); max-width: 640px; margin: 0 auto 24px; }
         .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-        section { padding: 48px 20px; }
+        .hero-actions .nav-cta { justify-content: center; }
+        section { padding: 8% 5%; }
+        @media (max-width: 480px) {
+            #hero { padding: 2.5rem 1rem; }
+            section { padding: 2rem 1rem; }
+            .hero-actions .nav-cta { width: 100%; }
+            .mobile-menu a { display: flex; align-items: center; min-height: 44px; }
+        }
         h2 { color: var(--gold); margin-bottom: 20px; text-align: center; }
         .courses-grid {
             display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1100px; margin: 0 auto;
@@ -94,9 +124,13 @@
         .footer-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1100px; margin: 0 auto; }
         @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
         .wa-float {
-            position: fixed; right: 16px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%;
+            position: fixed;
+            right: max(16px, env(safe-area-inset-right));
+            bottom: max(16px, env(safe-area-inset-bottom));
+            width: 52px; height: 52px; border-radius: 50%;
             background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center;
             text-decoration: none; font-size: 24px;
+            min-width: 44px; min-height: 44px;
         }
         form { max-width: 480px; margin: 0 auto; display: grid; gap: 12px; }
         input, textarea {
@@ -146,11 +180,11 @@
             </article>
             <article class="course-card">
                 <h3>Pro · ₹3,999/mo</h3>
-                <p>Google Sheets cloud sync, WhatsApp parent alerts, PDF reports, salary slips.</p>
+                <p>PostgreSQL cloud sync, WhatsApp parent alerts, PDF reports, salary slips.</p>
             </article>
             <article class="course-card">
                 <h3>Campus · Custom</h3>
-                <p>Multi-branch branding, onboarding, and a dedicated Apps Script workbook per branch.</p>
+                <p>Multi-branch branding, onboarding, and a dedicated PostgreSQL database per branch.</p>
             </article>
         </div>
     </section>
@@ -189,5 +223,6 @@
         </div>
     </footer>
     <a class="wa-float" href="https://wa.me/" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <script src="pwa.js"></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{
+  "appId": "app.classdesk.institute",
+  "appName": "ClassDesk",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https",
+    "hostname": "localhost",
+    "cleartext": true
+  }
+}

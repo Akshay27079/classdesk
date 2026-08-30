@@ -1,5 +1,5 @@
-// Google Apps Script backend for ClassDesk.
-// Bind this script to the buyer's spreadsheet and deploy it as a Web App.
+// DEPRECATED: ClassDesk now uses server.js + PostgreSQL.
+// Keep this file only as a reference for the previous Google Sheets API.
 
 const SHEET_SCHEMAS = {
   Admin: ['id', 'username', 'password', 'passwordHash', 'passwordSalt'],

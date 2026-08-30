@@ -3,17 +3,17 @@ import fs from 'fs';
 import path from 'path';
 
 const app = fs.readFileSync(path.resolve(__dirname, '../app.html'), 'utf8');
-const appsScript = fs.readFileSync(path.resolve(__dirname, '../Code.gs'), 'utf8');
+const api = fs.readFileSync(path.resolve(__dirname, '../lib/classdesk-api.js'), 'utf8');
 const whatsAppWebhook = fs.readFileSync(path.resolve(__dirname, '../WhatsApp_Webhook_Updated.gs'), 'utf8');
 
-describe('Google Sheets synchronization', () => {
+describe('PostgreSQL synchronization', () => {
   it('refreshes shared data before authenticating a login', () => {
     expect(app).toMatch(/loginForm\.addEventListener\('submit', async/);
     expect(app).toContain('await refreshAllDataFromGoogleSheets()');
   });
 
-  it('allows login with local data when Google Sheets refresh fails', () => {
-    expect(app).toContain('Google Sheets refresh failed. Logging in with local browser data.');
+  it('allows login with local data when cloud refresh fails', () => {
+    expect(app).toContain('Cloud database refresh failed. Logging in with local browser data.');
     expect(app).not.toContain("loginError.textContent = 'Could not load the latest Google Sheets data. Check your internet connection and try again.'");
   });
 
@@ -33,37 +33,42 @@ describe('Google Sheets synchronization', () => {
     expect(app).not.toContain("localStorage.setItem('classdesk_whatsapp_config', JSON.stringify(config))");
   });
 
-  it('uses a CORS-simple content type for Apps Script requests', () => {
+  it('uses a CORS-simple content type for cloud API requests', () => {
     expect(app).toContain("'Content-Type': 'text/plain;charset=utf-8'");
   });
 
-  it('uses record mutations and server locking', () => {
+  it('uses record mutations and database row locking', () => {
     expect(app).toContain("action: 'mutate'");
-    expect(appsScript).toContain('LockService.getScriptLock()');
-    expect(appsScript).toContain("request.action === 'mutate'");
+    expect(api).toContain('FOR UPDATE');
+    expect(api).toContain("request.action === 'mutate'");
   });
 
-  it('requires the deployed v3 backend', () => {
+  it('requires the v3 backend', () => {
     expect(app).toContain('result.apiVersion !== 3');
-    expect(appsScript).toContain('const API_VERSION = 3');
+    expect(api).toContain('const API_VERSION = 3');
   });
 
   it('syncs credentials required for cross-device login', () => {
-    expect(appsScript).toContain("Admin: ['id', 'username', 'password', 'passwordHash', 'passwordSalt']");
-    expect(appsScript).toMatch(/Students:[\s\S]*'username', 'password'/);
-    expect(appsScript).toMatch(/Teachers:[\s\S]*'username', 'password'/);
+    expect(api).toContain("'Admin'");
+    expect(api).toContain("'Students'");
+    expect(api).toContain("'Teachers'");
+    expect(app).toContain('passwordHash');
+    expect(app).toContain('passwordSalt');
   });
 
   it('does not seed a shared default admin password', () => {
     expect(app).not.toContain("password: 'Capital@123'");
     expect(app).toContain('function isInstituteSetupComplete()');
     expect(app).toContain('id="setupForm"');
-    expect(appsScript).not.toContain('function ensureDefaultAdmin()');
-    expect(appsScript).toContain('function ensureSheets()');
+    expect(api).not.toContain('function ensureDefaultAdmin()');
+    expect(api).toContain('async function ensureCollections');
   });
 
-  it('does not use unsupported TextOutput headers', () => {
-    expect(appsScript).not.toContain('.setHeader(');
+  it('keeps database credentials on the server', () => {
+    expect(app).not.toContain('DATABASE_URL');
+    expect(app).not.toContain('clever-cloud.com');
+    expect(api).toContain('process.env.DATABASE_URL');
+    expect(app).toContain("apiUrl: '/api'");
   });
 
   it('refreshes after page visibility changes', () => {
@@ -78,8 +83,8 @@ describe('Google Sheets synchronization', () => {
 
   it('warns before webhook calls from file URLs', () => {
     expect(app).toContain('function hasWebOrigin()');
-    expect(app).toContain("file:// pages cannot reliably call Apps Script webhooks");
-    expect(app).toContain("file:// blocks Apps Script/WhatsApp webhook calls");
+    expect(app).toContain('file:// pages cannot reliably call the cloud API or WhatsApp webhooks');
+    expect(app).toContain('file:// blocks the PostgreSQL API and WhatsApp webhook calls');
   });
 
   it('renders alerts above the loading overlay with warning support', () => {

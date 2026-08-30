@@ -11,37 +11,44 @@ This folder is a **standalone product copy**. The original Dnyansidhu institute 
 | First-run setup | Each institute creates its own admin. No shared default password. |
 | Institute profile | Name, location, contact, and logo on login, slips, and reports. |
 | Empty tenant | No demo students or teachers unless `app.html?demo=1`. |
-| Cloud optional | Google Sheets webhook is blank until the buyer pastes their own Apps Script URL. |
+| Cloud sync | Clever Cloud PostgreSQL only. HTML + a free Netlify/Vercel function; DB password is never in the browser. |
 | Plans | 14-day trial, then Starter / Pro / Campus license key. |
 | Offline PWA | Works on cheap Android phones in areas with weak internet. |
 
 ## Quick start
 
 ```bash
+npm install
 npm test
-npx serve .
+npm start
 ```
 
-Open `http://localhost:3000`. Complete setup, then log in as Admin.
+Open `http://localhost:3000/app.html`. Complete setup, then log in as Admin.
+
+The same URL works on **any OS** (Android, iPhone, Windows, macOS, Linux) in the browser. On a phone, use **Add to Home Screen** to install ClassDesk as an app. Play Store packaging is documented in `PLAY_STORE.md`.
 
 Self-registration: `registration.html`  
 Control panel: `app.html`
+
+Copy `.env.example` to `.env` for **local** preview only.
+
+**Production:** host the database on Clever Cloud. Deploy the website to Netlify or Vercel (see `GOOGLE_SHEETS_SETUP.md`). Do not run a 24/7 Node backend.
 
 ## Deploy for a paying institute
 
 1. Copy this folder (or host one URL per tenant).
 2. Put their logo in `Logo.jpg` or set it in Settings after login.
-3. Deploy `Code.gs` to **their** Google Sheet as a Web App (Anyone can access, execute as you).
-4. Paste the Web App URL in Settings → Google Sheets.
+3. Keep PostgreSQL on Clever Cloud. Put `DATABASE_URL` in **Netlify/Vercel env vars**.
+4. Deploy the static site to Netlify or Vercel. Confirm Settings → API URL is `/api`.
 5. For Pro: deploy `WhatsApp_Webhook_Updated.gs` and store tokens in Script Properties only.
 6. Send them the admin username they chose during setup — never a shared password.
 
-See `GOOGLE_SHEETS_SETUP.md` and `WHATSAPP_SETUP_GUIDE.md`.
+See `GOOGLE_SHEETS_SETUP.md` (PostgreSQL) and `WHATSAPP_SETUP_GUIDE.md`.
 
 ## Security notes
 
-- Passwords are stored as SHA-256 hashes with a per-user salt in the browser / sheet. This is **not** a substitute for a real backend. Treat the Apps Script URL as a secret and restrict sheet sharing.
-- Do not commit access tokens. WhatsApp tokens stay in `sessionStorage` and Script Properties.
+- Passwords are stored as SHA-256 hashes with a per-user salt in the browser / database. This is **not** a substitute for a hardened auth service. Keep `.env` private and never commit it.
+- Do not commit access tokens. WhatsApp tokens stay in `sessionStorage` and Script Properties. Database passwords stay in Netlify/Vercel environment variables (and local `.env` only).
 - Client-side license keys are a commercial UX gate, not DRM. Enforce billing in your sales process.
 
 ## Demo data
