@@ -2,16 +2,29 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="ClassDesk">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#04152d">
     <meta name="msapplication-TileColor" content="#04152d">
-    <title>ClassDesk — Coaching class management software</title>
-    <meta name="description" content="Sell or run ClassDesk: attendance, fees, marks, staff salary, and WhatsApp parent alerts for coaching institutes.">
+    <title>ClassDesk — Coaching class management software for attendance, fees, and WhatsApp alerts</title>
+    <meta name="description" content="ClassDesk is coaching and tuition institute software for India: student attendance, fees, marks, staff salary slips, and WhatsApp absence alerts to parents. White-labelled per institute. From ₹1,499/mo.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="./">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ClassDesk">
+    <meta property="og:title" content="ClassDesk — Coaching class management software">
+    <meta property="og:description" content="Attendance, fees, marks, salary slips, and WhatsApp parent alerts for coaching institutes. White-labelled. Works on any phone.">
+    <meta property="og:image" content="og-share.png">
+    <meta property="og:image:alt" content="ClassDesk coaching class software">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ClassDesk — Coaching class management software">
+    <meta name="twitter:description" content="Attendance, fees, marks, salary slips, and WhatsApp parent alerts for coaching institutes.">
+    <meta name="twitter:image" content="og-share.png">
     <link rel="icon" type="image/jpeg" href="Logo.jpg">
+    <script src="config.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -141,6 +154,20 @@
             background: var(--gold); color: #04152d; border: none; padding: 12px; border-radius: 8px;
             font-weight: 700; min-height: 44px; cursor: pointer;
         }
+        .prose { max-width: 720px; margin: 0 auto; color: var(--muted); line-height: 1.65; }
+        .prose p { margin-bottom: 14px; }
+        .faq { max-width: 720px; margin: 0 auto; }
+        .faq details {
+            background: var(--card-bg); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px; padding: 16px 18px; margin-bottom: 10px;
+        }
+        .faq summary {
+            cursor: pointer; color: var(--gold-light); font-weight: 700; min-height: 44px;
+            display: flex; align-items: center;
+        }
+        .faq details p { color: var(--muted); margin-top: 10px; line-height: 1.6; }
+        .contact-note { text-align: center; color: var(--muted); margin-bottom: 16px; }
+        .contact-note a { color: var(--gold-light); }
     </style>
 </head>
 <body>
@@ -149,6 +176,7 @@
         <div class="nav-links">
             <a href="#courses">Plans</a>
             <a href="#features">Features</a>
+            <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>
             <a class="nav-cta" href="app.html">Open app</a>
         </div>
@@ -157,17 +185,27 @@
     <div id="mobileMenu" class="mobile-menu">
         <a href="#courses">Plans</a>
         <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <a href="app.html">Open app</a>
     </div>
 
     <section id="hero">
-        <img src="Logo.jpg" alt="ClassDesk logo" width="88" height="88" loading="eager" decoding="async" style="width:88px;height:88px;border-radius:50%;margin-bottom:16px;">
-        <h1>ClassDesk</h1>
-        <p>Sell-ready software for coaching classes: students, teachers, attendance, marks, fees, salary slips, and WhatsApp absence alerts — white-labelled for each institute.</p>
+        <img src="Logo.jpg" alt="ClassDesk coaching institute software logo" width="88" height="88" loading="eager" decoding="async" style="width:88px;height:88px;border-radius:50%;margin-bottom:16px;">
+        <h1>ClassDesk — coaching class software for attendance, fees, and parent WhatsApp alerts</h1>
+        <p>Run your tuition or coaching institute from a phone. Students, teachers, attendance, marks, fees, salary slips, and absence messages to parents — white-labelled with your institute name.</p>
         <div class="hero-actions">
             <a class="nav-cta" href="app.html">Start 14-day trial</a>
-            <a class="nav-cta" href="registration.html" style="background:transparent;color:#ffd470;border:1px solid #f5a623;">Student / teacher registration</a>
+            <a class="nav-cta" href="#contact" style="background:transparent;color:#ffd470;border:1px solid #f5a623;">Talk to sales</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>Who it is for</h2>
+        <div class="prose">
+            <p>ClassDesk is for coaching classes, tuition centres, and small institutes in India that still track attendance and fees in registers, Excel, or Google Sheets. It replaces that stack with one control panel for admin, teachers, and students.</p>
+            <p>Each institute gets its own branding (name, logo, location) on login, reports, and slips. Data can stay on the device, or sync to your own PostgreSQL database. Parents get WhatsApp messages when a student is marked absent — no extra parent app.</p>
+            <p>It is not a school ERP and not affiliated with any single class brand. Students and teachers self-register; the admin approves them before they can log in.</p>
         </div>
     </section>
 
@@ -176,15 +214,15 @@
         <div class="courses-grid">
             <article class="course-card">
                 <h3>Starter · ₹1,499/mo</h3>
-                <p>One institute, PWA login, local backup, attendance and fees.</p>
+                <p>One institute, PWA login on Android and iPhone, local backup, attendance and fee status. 14-day Pro trial included.</p>
             </article>
             <article class="course-card">
                 <h3>Pro · ₹3,999/mo</h3>
-                <p>PostgreSQL cloud sync, WhatsApp parent alerts, PDF reports, salary slips.</p>
+                <p>Cloud sync to PostgreSQL, WhatsApp parent alerts, PDF reports, and staff salary slips. Built for institutes that run from more than one phone.</p>
             </article>
             <article class="course-card">
                 <h3>Campus · Custom</h3>
-                <p>Multi-branch branding, onboarding, and a dedicated PostgreSQL database per branch.</p>
+                <p>Multi-branch branding, onboarding help, and a dedicated database per branch. Email sales for a quote.</p>
             </article>
         </div>
     </section>
@@ -192,18 +230,41 @@
     <section id="features">
         <h2>Product features</h2>
         <div class="features-grid">
-            <div class="feature-card">Admin, teacher, and student roles</div>
-            <div class="feature-card">Self-registration with approval queue</div>
-            <div class="feature-card">Marks, attendance, and fee status</div>
-            <div class="feature-card">Institute name on every report</div>
+            <div class="feature-card">Admin, teacher, and student roles with separate logins</div>
+            <div class="feature-card">Self-registration with an approval queue</div>
+            <div class="feature-card">Lecture attendance and teacher attendance</div>
+            <div class="feature-card">Marks entry, fee paid/pending, salary slips</div>
+            <div class="feature-card">WhatsApp absence alerts to the parent number</div>
+            <div class="feature-card">Institute name and logo on reports; works as an installed phone app</div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2>Questions institutes ask</h2>
+        <div class="faq">
+            <details open>
+                <summary>Does ClassDesk work on a phone?</summary>
+                <p>Yes. Open it in Chrome or Safari, or add it to the home screen. The same site runs on Android, iPhone, Windows, and macOS. There is no separate parent app.</p>
+            </details>
+            <details>
+                <summary>Can parents get WhatsApp when a student is absent?</summary>
+                <p>On the Pro plan, yes. After you connect a WhatsApp Business webhook, ClassDesk can send an absence notice to the parent number stored on the student record. Parents can opt out.</p>
+            </details>
+            <details>
+                <summary>Where is the data stored?</summary>
+                <p>The app can run on the device first. Cloud sync writes to your PostgreSQL database (for example Clever Cloud). Database passwords stay in the host’s environment variables, not in the browser.</p>
+            </details>
         </div>
     </section>
 
     <section id="contact">
         <h2>Talk to sales</h2>
-        <form onsubmit="event.preventDefault(); alert('Thanks. For now email hello@classdesk.app with your institute name.');">
-            <input type="text" name="institute" placeholder="Institute name" required>
-            <input type="tel" name="phone" placeholder="WhatsApp number" required>
+        <p class="contact-note">Email <a id="salesEmail" href="mailto:hello@classdesk.app">hello@classdesk.app</a> with your institute name and student count, or send the form below.</p>
+        <form id="demoForm" name="demo-request" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="demo-request">
+            <p class="hidden" style="display:none"><label>Leave blank <input name="bot-field"></label></p>
+            <input type="text" name="institute" placeholder="Institute name" required autocomplete="organization">
+            <input type="tel" name="phone" placeholder="WhatsApp number" required autocomplete="tel">
             <textarea name="message" rows="3" placeholder="How many students?"></textarea>
             <button type="submit">Request a demo</button>
         </form>
@@ -216,13 +277,55 @@
                 <p>Coaching institute software. Not affiliated with any single class brand.</p>
             </div>
             <div>
-                <a href="app.html">Control panel</a><br>
-                <a href="registration.html">Registration</a>
+                <a href="app.html">Control panel (login)</a><br>
+                <a href="#contact">Contact sales</a>
             </div>
             <div>© 2026 ClassDesk. All rights reserved.</div>
         </div>
     </footer>
-    <a class="wa-float" href="https://wa.me/" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a id="waFloat" class="wa-float" href="#contact" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
     <script src="pwa.js"></script>
+    <script>
+        (function () {
+            var cfg = window.CLASSDESK || {};
+            var email = cfg.supportEmail || 'hello@classdesk.app';
+            var mail = document.getElementById('salesEmail');
+            if (mail) {
+                mail.href = 'mailto:' + email;
+                mail.textContent = email;
+            }
+            var origin = location.origin && location.protocol.indexOf('http') === 0 ? location.origin + '/' : '';
+            if (origin) {
+                var canon = document.querySelector('link[rel="canonical"]');
+                if (canon) canon.href = origin;
+                var abs = origin + 'og-share.png';
+                var ogImg = document.querySelector('meta[property="og:image"]');
+                var twImg = document.querySelector('meta[name="twitter:image"]');
+                if (ogImg) ogImg.setAttribute('content', abs);
+                if (twImg) twImg.setAttribute('content', abs);
+                var ogUrl = document.createElement('meta');
+                ogUrl.setAttribute('property', 'og:url');
+                ogUrl.setAttribute('content', origin);
+                document.head.appendChild(ogUrl);
+            }
+            var wa = document.getElementById('waFloat');
+            var num = String(cfg.supportWhatsApp || '').replace(/\D/g, '');
+            if (wa && num) {
+                wa.href = 'https://wa.me/' + num;
+            }
+            var form = document.getElementById('demoForm');
+            if (!form) return;
+            form.addEventListener('submit', function (e) {
+                var host = location.hostname || '';
+                if (host.indexOf('netlify') !== -1) return;
+                e.preventDefault();
+                var institute = form.institute.value.trim();
+                var phone = form.phone.value.trim();
+                var message = form.message.value.trim();
+                var body = 'Institute: ' + institute + '\nWhatsApp: ' + phone + '\n' + message;
+                location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('ClassDesk demo — ' + institute) + '&body=' + encodeURIComponent(body);
+            });
+        })();
+    </script>
 </body>
 </html>

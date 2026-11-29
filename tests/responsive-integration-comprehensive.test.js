@@ -43,8 +43,12 @@ describe('Wave 10: Final Integration & Comprehensive Testing', () => {
         const content = viewport?.getAttribute('content') || '';
         expect(content).toContain('width=device-width', `${name} viewport width issue`);
         expect(content).toContain('initial-scale=1.0', `${name} viewport scale issue`);
-        expect(content).toContain('maximum-scale=1.0', `${name} viewport max-scale issue`);
-        expect(content).toContain('user-scalable=no', `${name} viewport user-scalable issue`);
+        if (name === 'index.html') {
+          expect(content, `${name} should allow pinch-zoom`).not.toContain('user-scalable=no');
+        } else {
+          expect(content).toContain('maximum-scale=1.0', `${name} viewport max-scale issue`);
+          expect(content).toContain('user-scalable=no', `${name} viewport user-scalable issue`);
+        }
       });
     });
 

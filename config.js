@@ -9,6 +9,7 @@ window.CLASSDESK = {
     defaultInstituteName: 'Your Institute',
     trialDays: 14,
     supportEmail: 'hello@classdesk.app',
+    supportWhatsApp: '',
     /**
      * Leave empty when the site is on Netlify/Vercel (same-origin /api).
      * If HTML is on GitHub Pages, set the full function URL, e.g.
